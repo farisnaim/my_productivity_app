@@ -10,6 +10,7 @@ app.secret_key = "journalism_data_pro_2026_secret"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "tasks.db")
 
+
 def get_db():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row  # This allows accessing columns by name
@@ -115,8 +116,13 @@ def logout():
     session.clear()
     return redirect("/login")
 
-if __name__ == "__main__":
+try:
     init_db()
+except Exception as e:
+    print(f"Database init error: {e}")
+
+if __name__ == "__main__":
+    
     # Cloud-friendly port selection
     port = int(os.environ.get("PORT", 5000))
     app.run(host='0.0.0.0', port=port)
