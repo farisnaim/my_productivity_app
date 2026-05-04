@@ -117,7 +117,7 @@
 <nav class="navbar navbar-expand-lg sticky-top mb-4 shadow-sm">
     <div class="container">
         <span class="navbar-brand">
-            <i class="bi bi-newspaper me-2"></i> Media Intelligence Desk
+            <i class="bi bi-newspaper me-2"></i> My Lovely Reminder
         </span>
         <div class="d-flex align-items-center">
             <span class="me-3 text-muted small">User ID: <strong>{{ session.get("user_id", "Guest") }}</strong></span>
@@ -134,12 +134,12 @@
                 <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle me-2"></i>Assign Task</h5>
                 <form action="/add" method="POST">
                     <div class="mt-4 p-3 bg-light border-start border-4 border-primary">
-                        <small class="text-uppercase fw-bold text-muted d-block mb-1">Journalism Tip</small>
-                         <p class="small fst-italic mb-0">"If your mother says she loves you, check it out." — Verification is key in data journalism.</p>
+                        <small class="text-uppercase fw-bold text-muted d-block mb-1">Kata Kata Hari Ini</small>
+                         <p class="small fst-italic mb-0">"Jika harini terasa lelah, ingatlah ada sesuatu yang menunggu mu dihadapan." — Sungguh Allah tidak akan zalim pada hambanya.</p>
                     </div>
                     <div class="mb-3">
                         <label class="form-label small text-muted">What's on your mind?</label>
-                        <textarea name="task" class="form-control" rows="3" placeholder="Describe the task..." required minlength="3"></textarea>
+                        <textarea name="task" class="form-control" rows="3" placeholder="Describe the task here...." required minlength="3"></textarea>
                     </div>
                     
                     <div class="mb-3">
@@ -192,7 +192,7 @@
                         {% for task in tasks if task[3] == 'High' %}
                             {{ render_task(task) }}
                         {% else %}
-                            <p class="text-center text-muted mt-4">No high priority tasks. Good job!</p>
+                            <p class="text-center text-muted mt-4">No high priority tasks. Good job love!</p>
                         {% endfor %}
                     </div>
 
@@ -201,7 +201,7 @@
                         {% for task in tasks if task[3] == 'Medium' %}
                             {{ render_task(task) }}
                         {% else %}
-                            <p class="text-center text-muted mt-4">No medium priority tasks.</p>
+                            <p class="text-center text-muted mt-4">No medium priority tasks. Keep it up!</p>
                         {% endfor %}
                     </div>
 
@@ -210,7 +210,7 @@
                         {% for task in tasks if task[3] == 'Low' %}
                             {{ render_task(task) }}
                         {% else %}
-                            <p class="text-center text-muted mt-4">No low priority tasks.</p>
+                            <p class="text-center text-muted mt-4">No low priority tasks. Yeayyyy!!!!</p>
                         {% endfor %}
                     </div>
 
@@ -220,7 +220,7 @@
 </div>
 
 <footer class="text-center text-muted mt-5 mb-4">
-    <small>&copy; 2026 TaskMaster - Built with Python & Flask</small>
+    <small>&copy; 2026 TaskMaster - Credit to Your Debugger - Naim</small>
 </footer>
 <!-- Bootstrap Bundle with Popper (Required for Tabs to work) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
