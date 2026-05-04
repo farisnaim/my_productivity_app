@@ -97,7 +97,9 @@
                     <span class="badge rounded-pill mb-2 {% if task[2] == 'done' %}bg-secondary{% elif task[3] == 'High' %}bg-danger{% elif task[3] == 'Medium' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">
                         {{ task[3] }}
                     </span>
-                    <p class="mb-0 fw-semibold fs-5 {% if task[2] == 'done' %}done-text{% endif %}">{{ task[1] }}</p>
+                    <p class="mb-0 task-text {% if task[2] == 'done' %}done-text{% endif %}">
+                        {{ task[1] }}
+                    </p>
                 </div>
                 <div class="d-flex gap-2">
                     {% if task[2] != 'done' %}
@@ -114,8 +116,8 @@
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg sticky-top mb-4 shadow-sm">
     <div class="container">
-        <span class="navbar-brand fw-bold text-primary">
-            <i class="bi bi-check2-all"></i> ProductivityPro
+        <span class="navbar-brand">
+            <i class="bi bi-newspaper me-2"></i> Media Intelligence Desk
         </span>
         <div class="d-flex align-items-center">
             <span class="me-3 text-muted small">User ID: <strong>{{ session.get("user_id", "Guest") }}</strong></span>
@@ -129,8 +131,12 @@
         <!-- Input Section (Left Sidebar) -->
         <div class="col-lg-4 mb-4">
             <div class="card shadow-sm border-0 p-4 sticky-top" style="top: 90px;">
-                <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle me-2"></i>New Task</h5>
+                <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle me-2"></i>Assign Task</h5>
                 <form action="/add" method="POST">
+                    <div class="mt-4 p-3 bg-light border-start border-4 border-primary">
+                        <small class="text-uppercase fw-bold text-muted d-block mb-1">Journalism Tip</small>
+                         <p class="small fst-italic mb-0">"If your mother says she loves you, check it out." — Verification is key in data journalism.</p>
+                    </div>
                     <div class="mb-3">
                         <label class="form-label small text-muted">What's on your mind?</label>
                         <textarea name="task" class="form-control" rows="3" placeholder="Describe the task..." required minlength="3"></textarea>
